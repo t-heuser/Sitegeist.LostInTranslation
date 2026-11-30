@@ -20,6 +20,11 @@ class DummyTranslationService implements TranslationServiceInterface
         );
     }
 
+    public function translateOrFail(array $texts, string $targetLanguage, ?string $sourceLanguage = null): array
+    {
+        return $this->translate($texts, $targetLanguage, $sourceLanguage);
+    }
+
     public function getStatus(): ApiStatus
     {
         return new ApiStatus(true);

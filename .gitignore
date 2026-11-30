@@ -17,3 +17,6 @@ composer.lock
 *.example
 .phpunit.result.cache
 Configuration/README
+node_modules
+.yarn/*
+!.yarn/releases

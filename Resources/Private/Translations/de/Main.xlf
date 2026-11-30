@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2">
+    <file original="" product-name="Sitegeist.LostInTranslation" source-language="en" target-language="de" datatype="plaintext">
+        <body>
+            <trans-unit id="adoption.translating" xml:space="preserve" approved="yes">
+                <source>The page is being copied and translated. This can take a moment.</source>
+                <target state="translated">Die Seite wird kopiert und übersetzt. Das kann einen Moment dauern.</target>
+            </trans-unit>
+            <trans-unit id="paste.translating" xml:space="preserve" approved="yes">
+                <source>The content is being copied and translated. This can take a moment.</source>
+                <target state="translated">Der Inhalt wird kopiert und übersetzt. Das kann einen Moment dauern.</target>
+            </trans-unit>
+            <group id="copyFeedback.failed" restype="x-gettext-plurals">
+                <trans-unit id="copyFeedback.failed[0]" xml:space="preserve" approved="yes">
+                    <source>{0} of the copied nodes could not be translated and still contains the original text.</source>
+                    <target state="translated">{0} der kopierten Nodes konnte nicht übersetzt werden und enthält noch den Originaltext.</target>
+                </trans-unit>
+                <trans-unit id="copyFeedback.failed[1]" xml:space="preserve" approved="yes">
+                    <source>{0} of the copied nodes could not be translated and still contain the original text.</source>
+                    <target state="translated">{0} der kopierten Nodes konnten nicht übersetzt werden und enthalten noch den Originaltext.</target>
+                </trans-unit>
+            </group>
+        </body>
+    </file>
+</xliff>

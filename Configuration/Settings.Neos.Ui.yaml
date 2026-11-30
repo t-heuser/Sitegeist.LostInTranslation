@@ -1,0 +1,16 @@
+Neos:
+  Neos:
+    userInterface:
+      translation:
+        autoInclude:
+          'Sitegeist.LostInTranslation':
+            - Main
+    Ui:
+      changes:
+        types:
+          'Sitegeist.LostInTranslation:ReportAdoptionTranslationFailures': Sitegeist\LostInTranslation\Ui\ReportAdoptionTranslationFailures
+
+      resources:
+        javascript:
+          'Sitegeist.LostInTranslation:Plugin':
+            resource: 'resource://Sitegeist.LostInTranslation/Public/JavaScript/Plugin.js'

@@ -1,0 +1,17 @@
+{
+    "name": "@sitegeist/lostintranslation",
+    "license": "MIT",
+    "private": true,
+    "workspaces": [
+        "Neos.Ui/*"
+    ],
+    "scripts": {
+        "build": "yarn workspace @sitegeist/lostintranslation-plugin run build",
+        "watch": "yarn workspace @sitegeist/lostintranslation-plugin run watch"
+    },
+    "devDependencies": {
+        "esbuild": "~0.25.0",
+        "prettier": "^3.2.5"
+    },
+    "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba"
+}

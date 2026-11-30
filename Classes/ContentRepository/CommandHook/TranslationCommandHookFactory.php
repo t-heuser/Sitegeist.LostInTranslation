@@ -11,10 +11,10 @@ use Neos\ContentRepository\Core\Factory\CommandHookFactoryInterface;
 use Neos\ContentRepository\Core\Factory\CommandHooksFactoryDependencies;
 use Neos\ContentRepositoryRegistry\ContentRepositoryRegistry;
 use Neos\Flow\Annotations as Flow;
-use Neos\Neos\Utility\NodeUriPathSegmentGenerator;
 use Sitegeist\LostInTranslation\ContentRepository\AuthProvider\AISystemTranslationRuntimeState;
+use Sitegeist\LostInTranslation\ContentRepository\NodePropertyTranslator;
+use Sitegeist\LostInTranslation\ContentRepository\TranslationFailures;
 use Sitegeist\LostInTranslation\Domain\Directive\DimensionValueDirectiveFactory;
-use Sitegeist\LostInTranslation\Domain\Directive\NodeTypeTranslationDirectiveFactory;
 use Sitegeist\LostInTranslation\Domain\TranslationServiceInterface;
 
 class TranslationCommandHookFactory implements CommandHookFactoryInterface
@@ -25,15 +25,12 @@ class TranslationCommandHookFactory implements CommandHookFactoryInterface
     #[Flow\InjectConfiguration(path:'nodeTranslation.languageDimensionName')]
     public string $languageDimensionName;
 
-    #[Flow\InjectConfiguration(path:'nodeTranslation.experimental-applyHtmlEntityDecodeAfterTranslation')]
-    public bool $experimentalApplyHtmlEntityDecodeAfterTranslation;
-
     public function __construct(
         protected readonly ContentRepositoryRegistry $contentRepositoryRegistry,
-        protected readonly NodeTypeTranslationDirectiveFactory $translatablePropertyNamesFactory,
         protected readonly TranslationServiceInterface $translationService,
         protected readonly AISystemTranslationRuntimeState $aiSystemTranslationRuntimeState,
-        protected readonly NodeUriPathSegmentGenerator $nodeUriPathSegmentGenerator,
+        protected readonly NodePropertyTranslator $nodePropertyTranslator,
+        protected readonly TranslationFailures $translationFailures,
     ) {
     }
 
@@ -48,13 +45,12 @@ class TranslationCommandHookFactory implements CommandHookFactoryInterface
                 $this->enabled,
                 $commandHooksFactoryDependencies->contentGraphReadModel,
                 $commandHooksFactoryDependencies->nodeTypeManager,
-                $this->translatablePropertyNamesFactory,
                 new DimensionValueDirectiveFactory(),
                 $this->translationService,
                 $languageDimension,
                 $this->aiSystemTranslationRuntimeState,
-                $this->nodeUriPathSegmentGenerator,
-                $this->experimentalApplyHtmlEntityDecodeAfterTranslation,
+                $this->nodePropertyTranslator,
+                $this->translationFailures,
             );
         } else {
             throw new \Exception(sprintf('Lamguage dimension %s was nou found in content repository %s', $this->languageDimensionName, $commandHooksFactoryDependencies->contentRepositoryId->value));
